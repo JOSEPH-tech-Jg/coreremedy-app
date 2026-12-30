@@ -1,0 +1,94 @@
+
+> coreremedy-frontend@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.12 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.2.100:3000
+- Environments: .env.local
+✓ Ready in 1349ms
+
+ GET /member/login 200 in 2.2s (next.js: 501ms, application-code: 1727ms)
+ GET /manifest.webmanifest 200 in 226ms (next.js: 184ms, application-code: 42ms)
+ GET /manifest.webmanifest 200 in 21ms (next.js: 7ms, application-code: 14ms)
+ GET /member/login 200 in 150ms (next.js: 9ms, application-code: 140ms)
+ GET /member/login 200 in 124ms (next.js: 6ms, application-code: 118ms)
+ GET /member/login 200 in 134ms (next.js: 6ms, application-code: 128ms)
+ GET /member/login 200 in 185ms (next.js: 15ms, application-code: 171ms)
+ GET /member/login 200 in 143ms (next.js: 7ms, application-code: 136ms)
+ GET /member/login 200 in 127ms (next.js: 7ms, application-code: 120ms)
+ GET /member/login 200 in 136ms (next.js: 5ms, application-code: 132ms)
+ GET /member/register 200 in 343ms (next.js: 123ms, application-code: 220ms)
+ GET /member/verify 200 in 377ms (next.js: 109ms, application-code: 267ms)
+ GET /member 200 in 964ms (next.js: 279ms, application-code: 685ms)
+ GET /member/login 200 in 149ms (next.js: 5ms, application-code: 144ms)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ScrollAndMaybeFocusHandler cacheNode={{rsc:{...}, ...}}>
+      <InnerScrollAndFocusHandlerOld focusAndScrollRef={{scrollRef:null, ...}} cacheNode={{rsc:{...}, ...}}>
+        <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+          <LoadingBoundary name="/" loading={null}>
+            <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+              <HTTPAccessFallbackErrorBoundary pathname="/member/login" notFound={{...}} forbidden={undefined} ...>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/member/login" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+                      <SegmentViewNode type="layout" pagePath="member/lay...">
+                        <SegmentTrieNode>
+                        <script>
+                        <script>
+                        <ClientSegmentRoot Component={function MemberShell} slots={{children:{...}}} ...>
+                          <MemberShell params={Promise}>
+                            <div
++                             className="hub flex min-h-[100vh] items-center justify-center px-4"
+-                             className="hub flex min-h-[100vh] items-center justify-center"
+                            >
++                             <div className="hub-card w-full max-w-md p-10 text-center">
+-                             <p className="font-display tracking-widest text-gold">
+                    ...
+        ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at div (<anonymous>)
+    at MemberShell (src/app/member/layout.tsx:43:9)
+  41 |     return (
+  42 |       <div className="hub flex min-h-[100vh] items-center justify-center px-4">
+> 43 |         <div className="hub-card w-full max-w-md p-10 text-center">
+     |         ^
+  44 |           <p className="hub-eyebrow">Members only</p>
+  45 |           <h1 className="mt-3 font-display text-3xl font-bold">Sign in to continue</h1>
+  46 |           <p className="hub-muted mt-2">This private space is for COREREMEDY members.</p>
+ GET /member/login 200 in 101ms (next.js: 5ms, application-code: 96ms)
+ GET /member/register 200 in 91ms (next.js: 4ms, application-code: 86ms)
+✓ Compiled in 1265ms
+ GET /member/login 200 in 404ms (next.js: 182ms, application-code: 222ms)
+ GET /manifest.webmanifest 200 in 121ms (next.js: 88ms, application-code: 33ms)
+ GET /member/login 200 in 294ms (next.js: 5ms, application-code: 288ms)
+ GET /member/verify 200 in 435ms (next.js: 130ms, application-code: 304ms)
+ GET /member/verify 200 in 153ms (next.js: 5ms, application-code: 148ms)
+ GET /member/register 200 in 479ms (next.js: 127ms, application-code: 352ms)
+ GET /member/login 200 in 220ms (next.js: 8ms, application-code: 212ms)
+ GET /member 200 in 779ms (next.js: 227ms, application-code: 551ms)
+[browser] Image with src "/logo-icon.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+ GET /member/register 200 in 100ms (next.js: 16ms, application-code: 85ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /manifest.webmanifest 200 in 47ms (next.js: 14ms, application-code: 33ms)
+ GET /member/verify?email=josephgithinji309%40gmail.com 200 in 76ms (next.js: 13ms, application-code: 63ms)
+ GET /manifest.webmanifest 200 in 16ms (next.js: 3ms, application-code: 13ms)
+ GET /member 200 in 70ms (next.js: 7ms, application-code: 63ms)
+ GET /manifest.webmanifest 200 in 16ms (next.js: 6ms, application-code: 10ms)
+ GET /member/verify?email=josephgithinji309%40gmail.com 200 in 73ms (next.js: 6ms, application-code: 67ms)
+ GET /manifest.webmanifest 200 in 12ms (next.js: 4ms, application-code: 8ms)
+ GET /member 200 in 54ms (next.js: 8ms, application-code: 47ms)
+ GET /manifest.webmanifest 200 in 15ms (next.js: 6ms, application-code: 9ms)

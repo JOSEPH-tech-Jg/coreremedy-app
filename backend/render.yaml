@@ -1,0 +1,20 @@
+services:
+  - name: coreremedy-api
+    dockerfilePath: ./backend/Dockerfile
+    envs:
+      - key: DATABASE_URL
+        value: postgresql://user:pass@host:5432/coreremedy
+      - key: JWT_SECRET
+        value: <generate with python -c "import secrets; print(secrets.token_urlsafe(48))">
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: RESEND_API_KEY
+        value: <your resend key>
+      - key: EMAIL_FROM
+        value: "COREREMEDY <no-reply@yourdomain.com>"
+      - key: FRONTEND_URL
+        value: https://yourdomain.com
+      - key: ENVIRONMENT
+        value: production
+      - key: SENTRY_DSN
+        value: <your sentry dsn>
